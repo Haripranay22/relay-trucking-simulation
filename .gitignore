@@ -1,0 +1,5 @@
+relay_sim.db
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
