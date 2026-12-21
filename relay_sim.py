@@ -29,12 +29,14 @@ def p2p(loads):
 
 DRIVERS_PER_END, MAX_WAIT, HANDOFF = 6, 3.0, (0.25, 0.5)
 
-def relay(loads, rng):
+def relay(loads, rng, drivers_per_end=None):
     """Each segment has home-based drivers at both ends. A driver hauls a trailer across the
     segment, waits up to MAX_WAIT hours for an opposing trailer to haul home (loaded backhaul),
-    otherwise drives home empty (bobtail). Drivers sleep at home every night."""
+    otherwise drives home empty (bobtail). Drivers sleep at home every night.
+    drivers_per_end defaults to the module-level DRIVERS_PER_END."""
+    k = DRIVERS_PER_END if drivers_per_end is None else drivers_per_end
     seg_h = [m / SPEED for m in SEG_MI]
-    home_free = {(s, e): DRIVERS_PER_END for s in range(4) for e in (0, 1)}
+    home_free = {(s, e): k for s in range(4) for e in (0, 1)}
     away = {(s, e): [] for s in range(4) for e in (0, 1)}      # driver ids waiting away from home
     trailer_q = {(s, e): [] for s in range(4) for e in (0, 1)}  # (ready_t, lid)
     ev, seq = [], [0]
