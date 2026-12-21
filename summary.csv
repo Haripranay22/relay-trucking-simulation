@@ -1,0 +1,3 @@
+model,loads,avg_transit_h,p90_transit_h,avg_trailer_moving_share,avg_driver_nights_away
+point_to_point,336,27.18,27.18,0.63,3.0
+relay,336,22.98,27.65,0.76,0.0
